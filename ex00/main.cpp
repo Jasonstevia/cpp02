@@ -1,12 +1,13 @@
-#include "Fixed.hpp"
+#include "ClapTrap.hpp"
 
-int main( void ) {
-Fixed a;
-Fixed b( a );
-Fixed c;
-c = b;
-std::cout << a.getRawBits() << std::endl;
-std::cout << b.getRawBits() << std::endl;
-std::cout << c.getRawBits() << std::endl;
-return 0;
+int main()
+{
+    ClapTrap a("Bob");
+    ClapTrap b(a);
+    ClapTrap c;
+    c = a;
+    a.attack("Target");
+    a.takeDamage(5);
+    a.beRepaired(3);
+    return 0;
 }

@@ -1,13 +1,37 @@
-#include "ClapTrap.hpp"
+#include "Dog.hpp"
+#include "Cat.hpp"
+#include "WrongCat.hpp"
 
 int main()
 {
-    ClapTrap a("Bob");
-    ClapTrap b(a);
-    ClapTrap c;
-    c = a;
-    a.attack("Target");
-    a.takeDamage(5);
-    a.beRepaired(3);
+    const Animal *meta = new Animal();
+    const Animal *j = new Dog();
+    const Animal *i = new Cat();
+    const WrongAnimal *k = new WrongCat();
+
+    std::cout << meta->getType() << " " << std::endl;
+    std::cout << j->getType() << " " << std::endl;
+    std::cout << i->getType() << " " << std::endl;
+    std::cout << k->getType() << " " << std::endl;
+    meta->makeSound();
+    i->makeSound();
+    j->makeSound();
+    k->makeSound();
+
+    delete meta;
+    delete j;
+    delete i;
+    delete k;
+
+    std::cout << "--- Copy tests ---" << std::endl;
+    Dog originalDog;
+    Dog copiedDog(originalDog);
+    Cat originalCat;
+    Cat assignedCat;
+
+    assignedCat = originalCat;
+    copiedDog.makeSound();
+    assignedCat.makeSound();
+
     return 0;
 }

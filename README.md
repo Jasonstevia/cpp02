@@ -1,57 +1,60 @@
 *This project has been created as part of the 42 curriculum by jslim.*
 
-# CPP Module 03
+# CPP04
 
 ## Description
 
-CPP Module 03 introduces inheritance in C++98 through a small hierarchy of robot classes.
+CPP04 introduces subtype polymorphism, virtual functions, abstract classes,
+interfaces, deep copying, and polymorphic resource management in C++98.
 
-The exercises build the hierarchy step by step:
+The module contains four exercises:
 
-- `ex00`: implements `ClapTrap`, a base class with hit points, energy points, attack damage, attacks, repairs, and damage handling.
-- `ex01`: adds `ScavTrap`, a derived class with different stats, a custom attack message, and `guardGate()`.
-- `ex02`: adds `FragTrap`, another derived class with different stats and `highFivesGuys()`.
-- `ex03`: adds `DiamondTrap`, which inherits from both `ScavTrap` and `FragTrap`, uses virtual inheritance to keep one `ClapTrap` base, and implements `whoAmI()`.
+- `ex00`: builds an `Animal` hierarchy and contrasts virtual and non-virtual
+  behavior.
+- `ex01`: adds dynamically allocated `Brain` objects and requires deep copies.
+- `ex02`: turns the base animal class into an abstract class.
+- `ex03`: implements interfaces for characters, materias, and materia sources.
 
 ## Instructions
 
-Each exercise has its own `Makefile`.
-
-To compile an exercise:
+Each exercise has its own Makefile:
 
 ```sh
-make -C ex00
-make -C ex01
-make -C ex02
-make -C ex03
+cd ex00 && make
+cd ex01 && make
+cd ex02 && make
+cd ex03 && make
 ```
 
-To run:
-
-```sh
-./ex00/claptrap
-./ex01/scavtrap
-./ex02/fragtrap
-./ex03/diamondtrap
-```
-
-To clean generated files:
-
-```sh
-make -C ex00 fclean
-make -C ex01 fclean
-make -C ex02 fclean
-make -C ex03 fclean
-```
-
-All exercises are compiled with:
+All exercises compile with:
 
 ```sh
 c++ -Wall -Wextra -Werror -std=c++98
 ```
 
+Run the resulting programs with:
+
+```sh
+./ex00/animals
+./ex01/animals
+./ex02/animals
+./ex03/materia
+```
+
+Clean generated files from an exercise directory with:
+
+```sh
+make fclean
+```
+
 ## Resources
 
-- 42 subject: CPP Module 03, covering inheritance, construction/destruction chaining, and the diamond inheritance problem.
-- C++ reference documentation for base classes, derived classes, protected members, virtual inheritance, constructors, destructors, and Orthodox Canonical Form.
-- AI assistance was used to learn about the different concepts of module 03 and explain the errors done while coding the exercises.
+- 42 CPP04 subject.
+- C++ inheritance: https://cplusplus.com/doc/tutorial/inheritance/
+- C++ polymorphism and virtual functions:
+  https://cplusplus.com/doc/tutorial/polymorphism/
+- C++ dynamic memory: https://cplusplus.com/doc/tutorial/dynamic/
+- C++ copy constructors and assignment:
+  https://cplusplus.com/articles/y8hv0pDG/
+
+AI assistance was used to explain the module concepts.Exercise implementations are written by the student.

@@ -1,37 +1,22 @@
-#include "Dog.hpp"
-#include "Cat.hpp"
-#include "WrongCat.hpp"
+#include "whatever.hpp"
 
-int main()
+int main(void)
 {
-    const Animal *meta = new Animal();
-    const Animal *j = new Dog();
-    const Animal *i = new Cat();
-    const WrongAnimal *k = new WrongCat();
+    int a = 2;
+    int b = 3;
 
-    std::cout << meta->getType() << " " << std::endl;
-    std::cout << j->getType() << " " << std::endl;
-    std::cout << i->getType() << " " << std::endl;
-    std::cout << k->getType() << " " << std::endl;
-    meta->makeSound();
-    i->makeSound();
-    j->makeSound();
-    k->makeSound();
+    ::swap(a, b);
+    std::cout << "a = " << a << ", b = " << b << std::endl;
+    std::cout << "min( a, b ) = " << ::min( a, b ) << std::endl;
+    std::cout << "max( a, b ) = " << ::max( a, b ) << std::endl;
 
-    delete meta;
-    delete j;
-    delete i;
-    delete k;
-
-    std::cout << "--- Copy tests ---" << std::endl;
-    Dog originalDog;
-    Dog copiedDog(originalDog);
-    Cat originalCat;
-    Cat assignedCat;
-
-    assignedCat = originalCat;
-    copiedDog.makeSound();
-    assignedCat.makeSound();
+    std::string c = "chaine1";
+    std::string d = "chaine2";
+    
+    ::swap(c, d);
+    std::cout << "c = " << c << ", d = " << d << std::endl;
+    std::cout << "min( c, d ) = " << ::min( c, d ) << std::endl;
+    std::cout << "max( c, d ) = " << ::max( c, d ) << std::endl;
 
     return 0;
 }
